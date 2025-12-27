@@ -63,6 +63,40 @@ if not GPU_INFOS:
 infer_device = max(tmp, key=lambda x: (x[2], x[3]))[0]
 is_half = any(dtype == torch.float16 for _, dtype, _, _ in tmp)
 
+# Weight Management
+name2sovits_path = {}
+name2gpt_path = {}
+
+pretrained_sovits_name = {
+    "v1": "GPT_SoVITS/pretrained_models/s2G488k.pth",
+    "v2": "GPT_SoVITS/pretrained_models/gsv-v2final-pretrained/s2G2333k.pth",
+    "v3": "GPT_SoVITS/pretrained_models/s2Gv3.pth",
+    "v4": "GPT_SoVITS/pretrained_models/gsv-v4-pretrained/s2Gv4.pth",
+    "v2Pro": "GPT_SoVITS/pretrained_models/v2Pro/s2Gv2Pro.pth",
+    "v2ProPlus": "GPT_SoVITS/pretrained_models/v2Pro/s2Gv2ProPlus.pth",
+}
+
+pretrained_gpt_name = {
+    "v1": "GPT_SoVITS/pretrained_models/s1bert25hz-2kh-longer-epoch=68e-step=50232.ckpt",
+    "v2": "GPT_SoVITS/pretrained_models/gsv-v2final-pretrained/s1bert25hz-5kh-longer-epoch=12-step=369668.ckpt",
+    "v3": "GPT_SoVITS/pretrained_models/s1v3.ckpt",
+    "v4": "GPT_SoVITS/pretrained_models/s1v3.ckpt",
+}
+
+def get_weights_names():
+    SoVITS_names = [pretrained_sovits_name["v1"]]
+    GPT_names = [pretrained_gpt_name["v1"]]
+    
+    # Try to scan directories if they exist (standard GSV structure)
+    for folder in ["SoVITS_weights", "GPT_SoVITS/SoVITS_weights"]:
+        if os.path.exists(folder):
+            SoVITS_names += [os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(".pth")]
+    for folder in ["GPT_weights", "GPT_SoVITS/GPT_weights"]:
+        if os.path.exists(folder):
+            GPT_names += [os.path.join(folder, n) for n in os.listdir(folder) if n.endswith(".ckpt")]
+            
+    return SoVITS_names, GPT_names
+
 # Env/Path Configuration
 python_exec = sys.executable or "python"
 exp_root = "logs"

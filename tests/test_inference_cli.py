@@ -44,11 +44,13 @@ def test_inference_cli():
     print("Running command:", " ".join(command))
     
     # Run the command
-    result = subprocess.run(command, capture_output=True, text=True)
+    result = subprocess.run(command, capture_output=True, text=True, encoding='utf-8', errors='replace')
     
     # Print stdout/stderr
-    print("STDOUT:", result.stdout)
-    print("STDERR:", result.stderr)
+    # Print stdout/stderr safely
+    encoding = sys.stdout.encoding or 'utf-8'
+    print("STDOUT:", result.stdout.encode(encoding, errors='replace').decode(encoding))
+    print("STDERR:", result.stderr.encode(encoding, errors='replace').decode(encoding))
     
     if result.returncode == 0:
         print("Success!")

@@ -39,4 +39,4 @@ pydantic<=2.10.6
 ctranslate2>=4.0,<5
 av>=11
 tqdm
-matplotlib
+matplotlibhuggingface_hub
