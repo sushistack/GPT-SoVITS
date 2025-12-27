@@ -193,3 +193,12 @@ cython_debug/
 
 # PyPI configuration file
 .pypirc
+
+
+# assets
+
+assets/tests
+
+
+# pretrained_models
+GPT_SoVITS/pretrained_models

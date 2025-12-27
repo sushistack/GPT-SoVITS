@@ -770,8 +770,16 @@ class TTS:
             self.prompt_cache["refer_spec"][0] = spec_audio
 
     def _get_ref_spec(self, ref_audio_path):
-        raw_audio, raw_sr = torchaudio.load(ref_audio_path)
-        raw_audio = raw_audio.to(self.configs.device).float()
+        import soundfile as sf
+        print(f"DEBUG: Loading audio from {ref_audio_path}")
+        audio, raw_sr = sf.read(ref_audio_path)
+        if len(audio.shape) == 1:
+            audio = audio[None, :].astype(np.float32)
+        else:
+            audio = audio.T.astype(np.float32)
+        raw_audio = torch.from_numpy(audio).to(self.configs.device)
+        print("DEBUG: Audio loaded and moved to device")
+        
         self.prompt_cache["raw_audio"] = raw_audio
         self.prompt_cache["raw_sr"] = raw_sr
 
